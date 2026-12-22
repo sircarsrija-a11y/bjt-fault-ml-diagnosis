@@ -165,3 +165,24 @@ bjt-fault-ml-diagnosis/
     ├── v2_regression_extrapolation.png  # v2.0
     └── v2_temperature_drift.png         # v2.0
 
+---
+
+## Reproducing v2.0
+
+1. Open `ltspice/bjt_v2_faults.asc`, `bjt_v2_r1_sweep.asc`, and `bjt_v2_temp_sweep.asc` in LTspice 24, run each `.op` sweep, and export `V(n002)`, `V(p001)`, and `V(p002)` as text (`bjt_v2_faults.txt`, `bjt_v2_r1_sweep.txt`, `bjt_v2_temp_sweep.txt`).
+2. Open `notebooks/bjt_v2_analysis.ipynb` in Google Colab, upload the three `.txt` files, and run Cells 1–4.
+3. **Without LTspice:** Download the cleaned CSVs in `data/` (`bjt_v2_fault_dataset.csv`, `bjt_v2_r1_sweep.csv`, `bjt_v2_temp_sweep.csv`) to reproduce the figures via the export cell directly or inspect the exact dataset used for the reported metrics.
+
+---
+
+## Next Steps (v3.0 Roadmap)
+
+- Validate trained models and the loaded KCL equation against ~30 physical `2N2222` breadboard multimeter readings (sim-to-real transfer).
+- Vary transistor $\beta$ ($h_{FE}$) alongside resistor tolerances and test physics-informed / ratio features (`V_B / V_E`, `V_BE`, `V_C`).
+- Add AC-domain faults (open emitter bypass capacitor `C_E`) that remain invisible to DC Q-point probing.
+
+---
+
+## Author
+
+**Srija Sircar** · B.Tech ECE, NIT Jamshedpur · [GitHub](https://github.com/sircarsrija-a11y)
